@@ -8,12 +8,16 @@ See the examples below, which might not be up-to-date. You can take a look at th
  */
 'AssetsPlugin' => [
     'AssetsTable' => [
-        'DisplayField' => 'title',
+        // path where original files are saved.
+        'assetsDir' => "resources" . DS . "assets" . DS,
+        'displayField' => 'title',
         'Behaviors' => [],
     ],
     'ImageAsset' => [
         // driver can be 'imagick' or 'gd'
-        'driver' => 'gd'
+        'driver' => 'gd',
+        // path where modified images are saved.
+        'outDir' => DS . Configure::read('App.imageBaseUrl') . 'modified' . DS,
     ],
-]
+],
 ````
